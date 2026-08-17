@@ -36,7 +36,7 @@ export function calculateQuote(input: QuoteInput): Quote {
     0,
   );
   const discountCents = input.coupon
-    ? Math.round(subtotalCents * input.coupon.percentOff)
+    ? Math.round((subtotalCents * input.coupon.percentOff) / 100)
     : 0;
   const totalCents = subtotalCents - discountCents;
 
@@ -50,4 +50,3 @@ export function calculateQuote(input: QuoteInput): Quote {
 
   return quote;
 }
-
