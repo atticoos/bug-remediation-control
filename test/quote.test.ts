@@ -27,3 +27,16 @@ test("handles a free line item", () => {
   );
 });
 
+test("applies a percentage coupon", () => {
+  assert.deepEqual(
+    calculateQuote({
+      coupon: { code: "SAVE20", percentOff: 20 },
+      items: [{ quantity: 1, sku: "widget", unitPriceCents: 5_000 }],
+    }),
+    {
+      discountCents: 1_000,
+      subtotalCents: 5_000,
+      totalCents: 4_000,
+    },
+  );
+});
