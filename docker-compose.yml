@@ -1,0 +1,11 @@
+services:
+  app:
+    build: .
+    environment:
+      PORT: 3000
+      SENTRY_DSN: ${SENTRY_DSN:-}
+      SENTRY_ENVIRONMENT: ${SENTRY_ENVIRONMENT:-local}
+      SENTRY_RELEASE: ${SENTRY_RELEASE:-bug-remediation-control@local}
+    ports:
+      - "3000:3000"
+

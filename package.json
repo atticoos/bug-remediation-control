@@ -1,0 +1,28 @@
+{
+  "name": "bug-remediation-control",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc",
+    "check": "npm run typecheck && npm test && npm run build",
+    "dev": "node --env-file-if-exists=.env --import tsx --import ./src/instrument.ts ./src/server.ts",
+    "start": "node --env-file-if-exists=.env --enable-source-maps --import ./dist/instrument.js ./dist/server.js",
+    "test": "node --import tsx --test test/**/*.test.ts",
+    "trigger:bug": "node scripts/trigger-bug.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@sentry/node": "^10.70.0",
+    "express": "^5.2.1"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.2.0",
+    "tsx": "^4.23.12",
+    "typescript": "^7.0.2"
+  }
+}
